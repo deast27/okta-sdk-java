@@ -166,12 +166,12 @@ public class RoleAssignmentDeserializerTest {
 
     @Test
     public void testDeserialize_withEmbeddedAndLinks_succeeds() throws JsonProcessingException {
-        // Test with _embedded field - _links removed as LinksCustomRoleResponse 
-        // has a specific schema that doesn't include generic "self" link
         String json = "{" +
             "\"id\": \"roleWithLinks\"," +
             "\"type\": \"APP_ADMIN\"," +
-            "\"label\": \"Application Administrator\"" +
+            "\"label\": \"Application Administrator\"," +
+            "\"_embedded\": {}," +
+            "\"_links\": {}" +
             "}";
 
         ListGroupAssignedRoles200ResponseInner result = objectMapper.readValue(json, 
